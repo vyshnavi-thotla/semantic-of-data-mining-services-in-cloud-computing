@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diabetes prediction | Semantics of Data Mining Services in Cloud Computing</title>
+  <meta name="description" content="Enter eight patient measurements and see how a 500-tree Random Forest votes on diabetes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23a8401f'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <p class="project">Semantics of Data Mining Services in Cloud Computing</p>
+    <h1>Ask 500 decision trees about diabetes</h1>
+    <p class="intro">Enter a patient's measurements. Each tree in the Random Forest votes, and the majority decides the prediction.</p>
+  </header>
+
+  <main>
+    <form id="patient" novalidate>
+      <h2>Patient measurements</h2>
+      <div class="examples">
+        <span>Fill in a dataset record:</span>
+        <button type="button" data-example="6,148,72,35,0,33.6,0.627,50">Diabetic, age 50</button>
+        <button type="button" data-example="1,85,66,29,0,26.6,0.351,31">Not diabetic, age 31</button>
+      </div>
+
+      <div class="fields">
+        <label>Pregnancies
+          <input name="Pregnancies" type="number" min="0" step="1" inputmode="numeric" required></label>
+        <label>Age <small>years</small>
+          <input name="Age" type="number" min="0" step="1" inputmode="numeric" required></label>
+        <label>Glucose <small>mg/dL</small>
+          <input name="Glucose" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label>Blood pressure <small>diastolic, mm Hg</small>
+          <input name="BloodPressure" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label>Skin thickness <small>triceps, mm</small>
+          <input name="SkinThickness" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label>Insulin <small>2-hour, &micro;U/mL</small>
+          <input name="Insulin" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label>BMI <small>kg/m&sup2;</small>
+          <input name="BMI" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label>Pedigree function <small>0.08 to 2.42 in the data</small>
+          <input name="DiabetesPedigreeFunction" type="number" min="0" step="any" inputmode="decimal" required></label>
+      </div>
+      <p class="hint">Enter 0 for a measurement that wasn't taken, as the dataset does.</p>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" id="submit">Predict</button>
+    </form>
+
+    <section class="result" aria-labelledby="verdict">
+      <div aria-live="polite">
+        <h2 id="verdict">No votes yet</h2>
+        <p id="tally">Fill in the measurements and select Predict.</p>
+      </div>
+      <div id="forest" aria-hidden="true"></div>
+      <ul class="legend">
+        <li><i class="dot yes"></i> Tree votes diabetes</li>
+        <li><i class="dot no"></i> Tree votes no diabetes</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p id="model" hidden></p>
+    <p>This is a student project, not a medical test. The site doesn't store the values you enter.</p>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

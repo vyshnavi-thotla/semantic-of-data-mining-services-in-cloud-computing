@@ -1,0 +1,6 @@
+# Written by scripts/build_web_model.py on every build
+/netlify/model/
+/site/model.json
+
+# Local Netlify folder
+.netlify

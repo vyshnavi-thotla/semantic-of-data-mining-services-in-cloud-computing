@@ -1,0 +1,8 @@
+[build]
+  # Netlify installs requirements.txt with pip before running this command.
+  # It trains the same model as main.py and saves it for the web version.
+  command = "python scripts/build_web_model.py"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.13"
